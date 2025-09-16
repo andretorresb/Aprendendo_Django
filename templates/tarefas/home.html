@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bem vindo {{nome}} ao APP financeiro, deu certo</h1>
+    <table border="1">
+        <thead>
+            <th>Nome</th>
+            <th>Descricao</th>
+            <th>Situacao</th>
+            <th>Data de Criação</th>
+        </thead>
+        <body>
+            {% for tarefa in tarefas %}
+                <tr>
+                    <td>{{tarefa.nome}}</td>
+                    <td>{{tarefa.descricao}}</td>
+                    <td>{{tareda.completo}}</td>
+                    <td>{{tarefa.data_criacao}}</td>
+                    <td><a href="{% url 'pag_botao:editar' tarefa.id %}">Editar</a></td>
+                    <td><a href="{% url 'pag_botao:remover' tarefa.id %}">Remover</a></td>
+                </tr>
+            {% endfor %}
+        </body>
+    </table>
+    <a href="{% url 'pag_botao:adicionar' %}">Adicionar</a>
+</body>
+</html>
